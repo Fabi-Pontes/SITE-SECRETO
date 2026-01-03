@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Guilherme ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a3d62, #c0392b);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255,255,255,0.95);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: fade 1.5s ease;
+}
+
+h1 {
+  color: #0a3d62;
+}
+
+p {
+  color: #444;
+  font-size: 18px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #ccc;
+  width: 80%;
+  text-align: center;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0a3d62, #c0392b);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.slide {
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="login">
+  <h1>🔒 Site Secreto</h1>
+  <p>Digite a senha, meu amor 💙</p>
+  <input type="password" id="senha" placeholder="Senha">
+  <br>
+  <button onclick="verificar()">Entrar 💖</button>
+  <p id="erro" style="color:red;"></p>
+</div>
+
+<div class="container" id="slideshow" style="display:none;">
+  <div class="slide active">
+    <h1>Oi, Guilherme ❤️</h1>
+    <p>Esse site é só pra você…<br>feito com muito amor 💙</p>
+  </div>
+
+  <div class="slide">
+    <h1>💌</h1>
+    <p>
+      Você é uma das melhores coisas<br>
+      que já aconteceram na minha vida ✨
+    </p>
+  </div>
+
+  <div class="slide">
+    <h1>🥰</h1>
+    <p>
+      Só queria te lembrar de uma coisa:<br>
+      <strong>te lovu</strong> 💕
+    </p>
+  </div>
+
+  <div class="slide">
+    <h1>❤️💙</h1>
+    <p>
+      Obrigada por ser quem você é.<br>
+      Eu te amo muito, Guilherme.
+    </p>
+  </div>
+
+  <button onclick="proximo()">Próximo 💌</button>
+</div>
+
+<script>
+const senhaCorreta = "09042025";
+let slideAtual = 0;
+const slides = document.querySelectorAll(".slide");
+
+function verificar() {
+  const senha = document.getElementById("senha").value;
+  if (senha === senhaCorreta) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("slideshow").style.display = "block";
+  } else {
+    document.getElementById("erro").innerText = "Senha errada 😢";
+  }
+}
+
+function proximo() {
+  slides[slideAtual].classList.remove("active");
+  slideAtual = (slideAtual + 1) % slides.length;
+  slides[slideAtual].classList.add("active");
+}
+
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(criarCoracao, 400);
+</script>
+
+</body>
+</html>
